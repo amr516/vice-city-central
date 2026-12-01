@@ -7,16 +7,75 @@ const IMG_B = 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto
 const IMG_C = 'https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=900&q=80'
 
 export const news = [
-  { id: 1, category: 'LANZAMIENTO', tag: 'YA DISPONIBLE', date: '2026-11-19', image: IMG_A, title: 'GTA VI ya está disponible para PS5 y Xbox Series X|S', excerpt: 'Rockstar confirmó el estreno mundial y publicó material oficial, incluido un mapa imprimible de Leonida.', source: 'Rockstar Games', sources: [{ name: 'Anuncio oficial de lanzamiento', url: `${newswire}/article/39akk424a9oo53/grand-theft-auto-vi-now-available` }], body: ['Rockstar anunció el 19 de noviembre de 2026 que Grand Theft Auto VI ya estaba disponible en PlayStation 5 y Xbox Series X|S.', 'El anuncio también enlaza a tráileres, capturas, ilustraciones y un mapa imprimible de Leonida. La página oficial describe la historia de Jason y Lucia, pero aquí evitamos revelar detalles de la trama.'] },
-  { id: 2, category: 'MÚSICA', tag: 'RADIO', date: '2026-10-08', image: IMG_B, title: 'Rockstar presenta las emisoras de radio de Leonida', excerpt: 'La web oficial adelanta emisoras y música que acompañan los recorridos por Vice City y el resto del estado.', source: 'Rockstar Games', sources: [{ name: 'La música de GTA VI: emisoras de radio', url: `${R}/music` }], body: ['Rockstar publicó información sobre la música y las emisoras que se escuchan dentro del juego. La selección mezcla estilos y artistas para dar personalidad a las distintas zonas de Leonida.', 'La música de las emisoras forma parte del mundo del juego y es diferente del álbum oficial con canciones originales. Consulta la página enlazada para ver las novedades publicadas por Rockstar.'] },
-  { id: 3, category: 'TRÁILER', tag: 'VÍDEO OFICIAL', date: '2026-10-15', image: IMG_C, title: 'El tráiler de lanzamiento muestra más rincones de Leonida', excerpt: 'El vídeo oficial ofrece nuevas imágenes del estado, sus habitantes y sus paisajes.', source: 'Rockstar Games', sources: [{ name: 'Tráiler de lanzamiento', url: `${newswire}/article/4k2a9k4a4a8a82/grand-theft-auto-vi-launch-trailer` }], body: ['El tráiler de lanzamiento publicado por Rockstar reúne escenas de Vice City y otras zonas del estado ficticio de Leonida.', 'Las imágenes sirven para observar ambientes y detalles del mundo. No añadimos teorías sobre escenas concretas como si fueran información confirmada.'] },
-  { id: 4, category: 'MUNDO', tag: 'LEONIDA', date: '2025-05-06', image: IMG_A, title: 'Leonida reúne seis grandes regiones', excerpt: 'Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia y Mount Kalaga forman el mapa presentado por Rockstar.', source: 'Rockstar Games', sources: [{ name: 'Personas y lugares de Leonida', url: `${R}/people-and-places` }, { name: 'Página oficial de GTA VI', url: R }], body: ['La presentación oficial sitúa la aventura en Leonida, un estado ficticio inspirado en Florida. Rockstar destaca seis grandes regiones con paisajes y ambientes distintos.', 'Entre las zonas descritas están la ciudad de Vice City, los Cayos, humedales, una localidad costera, un área industrial y el parque nacional de Mount Kalaga. Las fichas de lugares de esta web resumen lo que la compañía ha publicado.'] },
-  { id: 5, category: 'PERSONAJES', tag: 'FICHAS OFICIALES', date: '2025-05-06', image: IMG_B, title: 'Rockstar amplía las fichas de los habitantes de Leonida', excerpt: 'Las páginas oficiales presentan a protagonistas, amistades, artistas y figuras locales.', source: 'Rockstar Games', sources: [{ name: 'Personas y lugares de Leonida', url: `${R}/people-and-places` }], body: ['La página oficial presenta a Jason Duval y Lucia Caminos, además de personajes como Cal Hampton, Brian Heder, Boobie Ike, Dre’Quan Priest, Real Dimez y Raul Bautista.', 'Hemos ampliado la base de personajes con esos nombres y resúmenes breves basados en las descripciones publicadas por Rockstar.'] },
-  { id: 6, category: 'MÚSICA', tag: 'ÁLBUM', date: '2026-11-20', image: IMG_C, title: 'Grand Theft Auto VI: The Album sale con 34 canciones originales', excerpt: 'Rockstar anunció el álbum oficial junto a Atlantic Records, con lanzamiento vinculado al estreno del juego.', source: 'Rockstar Games', sources: [{ name: 'Anuncio oficial del álbum', url: `${newswire}/article/7599a881942544/announcing-grand-theft-auto-vi-the-album-coming-november-19` }, { name: 'Anuncio de disponibilidad', url: `${newswire}/article/8k5k2k82a1a1a1/grand-theft-auto-vi-the-album-now-available` }], body: ['Rockstar y Atlantic Records anunciaron Grand Theft Auto VI: The Album como una colección de 34 canciones originales relacionada con el juego.', 'El álbum es una publicación musical propia. No debe confundirse con todas las emisoras ni con la banda sonora original del juego.'] },
-  { id: 7, category: 'GALERÍA', tag: 'CAPTURAS', date: '2026-11-05', image: IMG_A, title: 'La galería oficial reúne nuevas imágenes de Leonida', excerpt: 'Capturas publicadas por Rockstar permiten echar un vistazo a paisajes, personajes y vehículos.', source: 'Rockstar Games', sources: [{ name: 'Capturas oficiales de GTA VI', url: `${R}/media/screenshots` }], body: ['Rockstar mantiene una galería oficial de imágenes del juego. Es una referencia útil para descubrir detalles visuales sin depender de imágenes sin fuente.', 'En la galería también aparecen rótulos asociados a contenido del juego, incluidos algunos vehículos y establecimientos.'] },
-  { id: 8, category: 'PLATAFORMAS', tag: 'INFO OFICIAL', date: '2026-11-18', image: IMG_B, title: 'Plataformas y ediciones confirmadas por Rockstar', excerpt: 'La información oficial de lanzamiento recoge PS5 y Xbox Series X|S.', source: 'Rockstar Support', sources: [{ name: 'Plataformas, ediciones y versiones', url: 'https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions' }], body: ['La página de soporte de Rockstar enumera PlayStation 5 y Xbox Series X|S como plataformas de Grand Theft Auto VI.', 'Rockstar ofrece allí detalles de las ediciones. No se ha anunciado una fecha oficial para PC en esa ficha.'] }
+  { id: 1, category: 'ACTUALIZACIÓN', tag: '30 NOV', date: '2026-11-30', image: IMG_A,
+    title: 'GTA VI recibe una gran actualización con más de 100 correcciones',
+    excerpt: 'El Title Update 930.087.001 corrige bloqueos de misiones, errores de guardado, clima, audio, GPS y más.',
+    source: 'Rockstar Support', sources: [
+      { name: 'Notas oficiales del parche', url: 'https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s' },
+      { name: 'GamesRadar', url: 'https://www.gamesradar.com/games/grand-theft-auto/gta-6-update-patch-notes/' },
+      { name: 'The Verge', url: 'https://www.theverge.com/entertainment/1046322/gta-6-update-november-30' }
+    ],
+    body: [
+      'Rockstar publicó el 30 de noviembre el Title Update 930.087.001 para PS5 y Xbox Series X|S. Las notas oficiales reúnen más de cien correcciones y ajustes.',
+      'Entre las correcciones destacadas hay bloqueos de misiones y actividades, problemas para cambiar de personaje, errores de guardado automático, pantallas negras, fallos de audio y problemas del GPS. También se corrigieron errores de clima, daños de vehículos y del comportamiento de personajes no jugadores.',
+      'La lista incluye fallos curiosos: un personaje podía quedarse sudando, y algunos NPC en kayaks huían a gran velocidad. En Xbox también se corrigió una tasa de imágenes incorrecta al reanudar la partida.'
+    ] },
+  { id: 2, category: 'MÚSICA', tag: 'N.º 1 BILLBOARD', date: '2026-11-30', image: 'https://images.openai.com/static-rsc-4/umBwBtbzC7tL_6BwI7R8C_rFLn8MSHT5wi3VFqwee9EQkMynOQgFFJ7HYoAnpUSNSimQIMCwiMpqCASn0fGRuKbCWV9WYcFDxSk7eD3prVb1tp6ZDuPPVXr6-erkCi2yD-6gJyzvY2iuyrkKCHUV6CxMkk_fN8kiC3_iK9mX3ig?purpose=inline',
+    title: 'GTA VI: The Album llega al número uno del Billboard 200',
+    excerpt: 'El álbum ocupa el primer puesto de la lista con fecha del 5 de diciembre y marca un hito para las bandas sonoras de videojuegos.',
+    source: 'Billboard / RockstarINTEL', sources: [
+      { name: 'Billboard', url: 'https://www.videogameschronicle.com/news/gta-6-the-album-tops-the-billboard-200-becoming-the-first-video-game-soundtrack-to-even-reach-the-top-20/' },
+      { name: 'RockstarINTEL', url: 'https://rockstarintel.com/gta-vi-breaks-records-with-billboard-no-1-album/' }
+    ],
+    body: [
+      'Grand Theft Auto VI: The Album debutó en el número uno del Billboard 200, en la edición de la lista fechada el 5 de diciembre de 2026. Billboard informó del resultado el 29 de noviembre.',
+      'Según los datos citados por Billboard, el álbum sumó 165.000 unidades equivalentes en Estados Unidos durante su primera semana. Es la primera banda sonora de un videojuego que alcanza el número uno de esta lista.'
+    ] },
+  { id: 3, category: 'COMUNIDAD', tag: 'RÉCORD EN PS5', date: '2026-11-23', image: IMG_C,
+    title: 'Jugadores de PS5 sumaron 683 millones de horas en GTA VI',
+    excerpt: 'PlayStation compartió las cifras de actividad de sus jugadores durante la ventana de lanzamiento, del 19 al 22 de noviembre.',
+    source: 'PlayStation.Blog', sources: [
+      { name: 'Comunicado de PlayStation', url: 'https://blog.playstation.com/?p=425938' },
+      { name: 'Business Insider', url: 'https://www.businessinsider.com/gta-6-playstation-logged-nearly-78k-years-on-ps5-2026-11' }
+    ],
+    body: [
+      'Sony informó que, en PS5, los jugadores acumularon 683 millones de horas en GTA VI entre el 19 y el 22 de noviembre. PlayStation también comunicó un promedio de 17,4 horas por jugador durante esos primeros días.',
+      'La publicación de Sony habla de más de 39 millones de jugadores únicos en PS5 y describe el estreno como el mayor lanzamiento de la historia de PlayStation. Estas cifras corresponden a PlayStation; no incluyen la actividad de Xbox.'
+    ] },
+  { id: 4, category: 'ACTUALIZACIÓN', tag: '23 NOV', date: '2026-11-23', image: IMG_B,
+    title: 'GTA VI recibe su primera actualización tras el estreno',
+    excerpt: 'El primer parche posterior al lanzamiento abordó errores de estabilidad, clima, guardado automático y llamadas del teléfono.',
+    source: 'Rockstar Support', sources: [
+      { name: 'Notas oficiales de lanzamiento', url: 'https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s' },
+      { name: 'Seguimiento de actualizaciones', url: 'https://gta6guide.help/e/launch-release--official-news-since-launch' }
+    ],
+    body: [
+      'Cuatro días después del estreno, Rockstar publicó una actualización para PS5 y Xbox Series X|S. Las notas oficiales mencionan correcciones de cierres inesperados, errores del clima y problemas con el guardado automático.',
+      'También se corrigieron llamadas que no se activaban, problemas con el nivel de búsqueda policial y errores en ciertas actividades y en el comportamiento de compañeros. Fue una primera ronda de arreglos; el parche del 30 de noviembre añadió muchas más correcciones.'
+    ] },
+  { id: 5, category: 'RÉCORD', tag: 'TAKE-TWO', date: '2026-11-20', image: 'https://images.openai.com/static-rsc-4/zTs0jNOJVhmcuYGkzJmy0nQDn1gpNu6UsK7_mkb6GMT3xnaDxxPVULZc-HcWlrqN0zpbmrD7BfyBsfLnIfDSyeKiB7HBl5ZiDddYkDNKvKa9q5_QL1DWnD5mASOsZ7mj-UlJKe9yTo0UEf8D5B6ft9I5SRjnynAnGg6YhVuWi7Q?purpose=inline',
+    title: 'GTA VI registra 3.790 millones de dólares en ventas el primer día',
+    excerpt: 'Take-Two comunicó una cifra récord de ventas minoristas estimadas y 32,5 millones de unidades vendidas antes del estreno.',
+    source: 'Take-Two Interactive', sources: [
+      { name: 'Comunicado oficial de Take-Two', url: 'https://ir.take2games.com/static-files/3a79aae6-5ca4-465c-851a-3a90d83e39f3' },
+      { name: 'Associated Press', url: 'https://apnews.com/article/15c69f76548ab5659bc3fe44a69756d8' }
+    ],
+    body: [
+      'Take-Two informó el 20 de noviembre que las ventas minoristas mundiales de GTA VI durante su primer día alcanzaron los 3.790 millones de dólares, según estimaciones de la compañía.',
+      'La editora también dijo que se habían vendido 32,5 millones de unidades antes del lanzamiento. Son cifras comunicadas por Take-Two; la empresa las describe como un récord para un estreno de entretenimiento.'
+    ] },
+  { id: 6, category: 'GALERÍA', tag: 'CAPTURAS 4K', date: '2026-08-31', image: 'https://images.openai.com/static-rsc-4/9XOT4thnqgrKecyV_TsdDhC1VK1bkUZXGRuFH_BGN6qc_VAt4PbulJf-TPjGyfEfeg0tWlG91_rNtSrop3wmgBpenUV4eiZmiuh4wO976J5iJg1N2XxJfpd3F8Wbz44rcJ-BQ4CrJ8BE4i4fZMpJAcYxQ78YTqFo1gipD7yl84w?purpose=inline',
+    title: 'Rockstar publica cuatro nuevas capturas oficiales en 4K',
+    excerpt: 'Las imágenes muestran a Jason y Lucia, distintos estilos y una panorámica de Vice City.',
+    source: 'Unboxholics / Rockstar Games', sources: [
+      { name: 'Galería oficial de Rockstar', url: 'https://www.rockstargames.com/VI/media/screenshots' },
+      { name: 'Unboxholics', url: 'https://unboxholics.com/en/news/gaming/134330-gta-6-four-new-official-4k-screenshots-revealed' }
+    ],
+    body: [
+      'El 31 de agosto de 2026, Unboxholics informó de cuatro nuevas capturas añadidas a la página oficial de GTA VI. Las imágenes muestran a Jason y Lucia con distintos atuendos y peinados, una escena de acción y el perfil urbano de Vice City.',
+      'Las capturas se pueden consultar en la galería oficial de Rockstar. La noticia se limita a describir lo que muestran las imágenes; no presenta como confirmadas las teorías sobre mecánicas que algunos medios dedujeron de ellas.'
+    ] }
 ]
-
 // Los nombres y perfiles se resumen desde la sección oficial de Personas y lugares.
 const official = `${R}/people-and-places`
 export const characters = [
