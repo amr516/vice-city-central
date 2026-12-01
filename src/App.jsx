@@ -208,8 +208,8 @@ function StoriesPage({ story, setStory, episode, setEpisode }) {
   return <>
     <SectionTitle eyebrow="VICE CITY ORIGINALS" title="Mini Stories" sub="Ficción original creada para la comunidad. Nuevos episodios próximamente." />
     <div className="story-grid">{stories.map((s, i) => <article className="story-card" key={s.id}>
-      <div className={`story-cover cover-${i}`}><span>VCC ORIGINAL</span><b>{i === 0 ? 'NEÓN' : 'ÚLTIMO'}<br /><i>{i === 0 ? 'BAJO LA LLUVIA' : 'SEMÁFORO'}</i></b><small>{s.genre.toUpperCase()} · {s.episodes.length} EPISODIOS</small></div>
-      <div className="story-card-body"><h3>{s.title}</h3><p>{s.episodes.length} episodios · Lectura breve</p><button className="btn-primary" onClick={() => { setStory(s.id); setEpisode(0) }}>Abrir historia <BookOpen size={15} /></button></div>
+      <div className={`story-cover cover-${i}`} style={{ backgroundImage: `linear-gradient(90deg, rgba(8, 10, 18, .82), rgba(8, 10, 18, .18)), url("${s.image}")` }}><span>VICE CITY CENTRAL</span><b>{s.title}</b><small>{s.genre.toUpperCase()} · {s.episodes.length} CAPÍTULOS</small></div>
+      <div className="story-card-body"><h3>{s.title}</h3><p>{s.excerpt}</p><button className="btn-primary" onClick={() => { setStory(s.id); setEpisode(0) }}>Abrir historia <BookOpen size={15} /></button><a className="text-link" href={s.sourceUrl} target="_blank" rel="noreferrer">Fuente: {s.source}</a></div>
     </article>)}</div></>
 }
 

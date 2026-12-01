@@ -121,15 +121,22 @@ export const rankings = [
 // ───────────────────────── MINI STORIES ─────────────────────────
 // (Arreglado: antes los saltos de línea estaban escapados dos veces y se veía "\n\n" en pantalla.)
 export const stories = [
-  { id: 'neon', title: 'Neón bajo la lluvia', genre: 'Thriller', episodes: [
-    { title: '01 — La última llamada', body: 'La lluvia convertía Ocean Drive en una cinta de neón líquido. A las 02:17, el teléfono vibró por tercera vez. «No vengas por la puerta principal», dijo una voz que Lucia no escuchaba desde hacía seis años.\n\nAl otro lado de la avenida, un descapotable esperaba con el motor encendido. La ciudad seguía bailando, ajena a que aquella noche acababa de cambiar de dirección.' },
-    { title: '02 — Una deuda antigua', body: 'El sobre no contenía dinero. Solo una fotografía, una dirección escrita a mano y una fecha: mañana. Jason la observó desde el umbral. «Dime que no vas a meterte en esto».\n\nLucia guardó la foto. En Vice City, las deudas nunca desaparecen; solo aprenden a esperar.' },
-    { title: '03 — El precio del paraíso', body: 'El amanecer llegó teñido de rosa. En el puerto, las grúas parecían gigantes dormidos. La dirección los había llevado hasta un almacén vacío, salvo por una radio encendida y dos vasos todavía calientes.' }
-  ] },
-  { id: 'last-light', title: 'El último semáforo', genre: 'Drama urbano', episodes: [
-    { title: '01 — Luz ámbar', body: 'A veces la ciudad te da tres segundos para decidir quién quieres ser. Mateo llevaba toda la noche esperando ese semáforo. Cuando cambió a verde, no arrancó.' },
-    { title: '02 — Kilómetro cero', body: 'El mapa estaba doblado por la mitad. Alguien había marcado un punto en el extremo sur de Leonida. No era una salida, pero podía ser un comienzo.' }
-  ] }
+  { id: 'ultimo-golpe', title: 'El último golpe de Vice City', genre: 'Crimen · Thriller',
+    excerpt: 'Dinero, traición y una última oportunidad para escapar.',
+    image: 'https://images.openai.com/static-rsc-4/WMrQgAIackGu8mpoaSrQzh65yhx-wgxAhH1cscBDKkhEC7hjdFOIO48p3jNOFzeq2Q8rO7J6u6lRqyRGbnti1RoP84AfgE0AdyLaYVN93Nny1q9x00RuKCUWQWnMliuw6vvvYYcsjyzqWMfEW6wWGj6JTwlLwG13NGcfCz-FnsE?purpose=inline',
+    source: 'Arkaia Corporation', sourceUrl: 'https://arkaiacorp.com/blog/gta-vi-todo-lo-que-sabemos-2026?utm_source=chatgpt.com', episodes: [
+      { title: 'El negocio perfecto', body: 'Jason recibe una llamada de un antiguo conocido que le ofrece un trabajo sencillo: robar un maletín lleno de dinero de un casino de Vice City. Lucia desconfía, pero Jason acepta convencido de que será el golpe que necesitan para empezar una nueva vida. Lo que no saben es que alguien ha filtrado sus nombres a la policía.' },
+      { title: 'Nadie juega limpio', body: 'Durante el robo, todo sale mal. Las alarmas se activan, la policía rodea el edificio y su contacto desaparece con parte del dinero. Jason y Lucia consiguen escapar por los canales, pero descubren algo peor: el maletín contiene documentos que incriminan a uno de los criminales más poderosos de Leonida.' },
+      { title: 'Una ciudad contra ellos', body: 'El misterioso criminal ofrece una recompensa por sus cabezas. Sin opciones, Jason y Lucia deciden devolverle el golpe robando sus cuentas secretas. Consiguen escapar con millones, pero cuando llegan a su escondite encuentran una nota: «Disfrutad del dinero. Esto acaba de empezar».' }
+    ] },
+  { id: 'sangre-leonida', title: 'Sangre en Leonida', genre: 'Crimen · Drama',
+    excerpt: 'Una deuda del pasado puede convertirse en una guerra.',
+    image: 'https://images.openai.com/static-rsc-4/0gjiCyB8j1u9t0E33OrM9t6bZg4r3Epues0FxzQQFn0USJyngktT6S_cJgT6q-CN1PktPQCkFmL_UKhLF6gsjyOGEUfwLNvYe-l5XFLXNmRyoAvmk9uRhs9FQ_5qoH0Bleq8A8DwCh6zV_DE5gYSghD9NSc7OMRviuR0LEqJXwg?purpose=inline',
+    source: 'GTA VI Central', sourceUrl: 'https://gtavicentral.com/news/rockstars-new-gta-vi-graphics-are-almost-too-real?utm_source=chatgpt.com', episodes: [
+      { title: 'Viejas deudas', body: 'Lucia recibe un mensaje de un antiguo amigo de su padre, quien asegura tener información sobre el hombre que arruinó a su familia. A cambio de revelar su identidad, le pide recuperar un cargamento ilegal escondido en los pantanos de Leonida. Lucia convence a Jason para acompañarla.' },
+      { title: 'La emboscada', body: 'Al llegar al escondite, descubren que el cargamento ya ha sido robado. Un grupo armado los sorprende y comienza un tiroteo entre los árboles. Tras escapar por los pantanos, encuentran un teléfono perteneciente al líder de la banda. En él hay fotografías de Lucia y Jason tomadas semanas antes.' },
+      { title: 'El verdadero enemigo', body: 'Siguiendo las pistas del teléfono, llegan hasta una mansión de Vice City. Allí descubren que el hombre que buscaba Lucia lleva años financiando operaciones criminales y que conocía todos sus movimientos. Jason quiere acabar con él inmediatamente, pero Lucia tiene otro plan: quedarse con todo su imperio. Esa noche, Leonida está a punto de cambiar de dueños.' }
+    ] }
 ]
 
 // ───────────────────────── ENCUESTAS ─────────────────────────
