@@ -1,0 +1,4 @@
+Pon aquí las fotos de los personajes con estos nombres exactos:
+  lucia.jpg  jason.jpg  brian.jpg  cal.jpg
+Recomendado: vertical, ~800x1000 px, menos de 300 KB (JPG o WEBP).
+Si falta un archivo, la web muestra un avatar con las iniciales.
