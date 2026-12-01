@@ -12,7 +12,7 @@ drequan.jpg
 real-dimez.jpg
 raul.jpg
 dwnply.jpg
-lori.jpg
+    lori.jpg
 
 Recomendado: formato vertical, 800 × 1000 px. La web muestra iniciales cuando falta la foto.
 Usa imágenes propias o que tengas permiso para publicar.
