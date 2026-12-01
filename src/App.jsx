@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen, Check, ChevronDown, ChevronRight, Clock3, Flame, Globe, Heart, Home, Menu, MessageCircle, Newspaper, Search, ShieldCheck, Sparkles, Trophy, Users } from 'lucide-react'
-import { characters, news, polls, rankings, stories } from './data'
+import { useEffect, useMemo, useState } from 'react'
+import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen, Check, ChevronDown, ChevronRight, Clock3, Flame, Globe, Heart, Home, MapPin, Menu, MessageCircle, Newspaper, ShieldCheck, Sparkles, Trophy, Users, CarFront } from 'lucide-react'
+import { characters, locations, news, polls, rankings, stories, vehicles } from './data'
 import { useVotes } from './votes'
 import { useOnlineFans } from './presence'
 
-const nav = [['Home', Home], ['News', Newspaper], ['Rankings', Trophy], ['Mini Stories', BookOpen], ['Characters', Users], ['Community', MessageCircle]]
+const nav = [['Home', Home], ['News', Newspaper], ['Rankings', Trophy], ['Mini Stories', BookOpen], ['Characters', Users], ['Vehicles', CarFront], ['Places', MapPin], ['Community', MessageCircle]]
 
 // Rutas por hash (#/news/3): el botón "atrás", F5 y los enlaces compartidos funcionan.
-const ROUTES = { home: 'Home', news: 'News', rankings: 'Rankings', stories: 'Mini Stories', characters: 'Characters', community: 'Community' }
+const ROUTES = { home: 'Home', news: 'News', rankings: 'Rankings', stories: 'Mini Stories', characters: 'Characters', vehicles: 'Vehicles', places: 'Places', community: 'Community' }
 const SLUGS = Object.fromEntries(Object.entries(ROUTES).map(([k, v]) => [v, k]))
 const parseHash = () => { const [, r, id] = window.location.hash.replace('#', '').split('/'); return { page: ROUTES[r] || 'Home', id: id || null } }
 
@@ -18,13 +18,11 @@ const readTime = n => Math.max(1, Math.round(`${n.excerpt} ${n.body.join(' ')}`.
 function App() {
   const [route, setRoute] = useState(parseHash)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('Todos')
   const [story, setStory] = useState(null)
   const [episode, setEpisode] = useState(0)
   const [toast, setToast] = useState('')
   const [saved, setSaved] = useState(() => readStore('vcc-saved', []))
-  const searchRef = useRef(null)
   const { counts, mine, cast, syncError, isShared } = useVotes()
   const online = useOnlineFans()
   const page = route.page
@@ -32,15 +30,10 @@ function App() {
   useEffect(() => { const on = () => setRoute(parseHash()); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on) }, [])
   useEffect(() => { try { localStorage.setItem('vcc-saved', JSON.stringify(saved)) } catch { /* ignore */ } }, [saved])
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t) }, [toast])
-  useEffect(() => {
-    const onKey = e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); searchRef.current?.focus() } }
-    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
-  }, [])
-
   const go = (p, id) => {
     window.location.hash = `/${SLUGS[p]}${id ? `/${id}` : ''}`
     setRoute({ page: p, id: id ? String(id) : null })
-    setMobileOpen(false); setSearch(''); setStory(null); window.scrollTo(0, 0)
+    setMobileOpen(false); setStory(null); window.scrollTo(0, 0)
   }
 
   const voteRank = async id => {
@@ -55,9 +48,7 @@ function App() {
 
   const results = useMemo(() => rankings.map(x => ({ ...x, votes: counts.ranking[x.id] || 0 })).sort((a, b) => b.votes - a.votes), [counts])
   const totalVotes = results.reduce((a, b) => a + b.votes, 0)
-  const q = search.toLowerCase()
-  const filteredNews = news.filter(n => `${n.title} ${n.excerpt} ${n.category}`.toLowerCase().includes(q))
-  const filteredChars = characters.filter(c => `${c.name} ${c.role} ${c.bio}`.toLowerCase().includes(q) && (filter === 'Todos' || c.type === filter))
+  const filteredChars = characters.filter(c => filter === 'Todos' || c.type === filter)
 
   return <div className="app-shell">
     <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}>
@@ -80,17 +71,18 @@ function App() {
         <button className="icon-btn mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Abrir menú"><Menu /></button>
         <div className="breadcrumb"><span>VICE CITY CENTRAL</span><ChevronRight size={14} /><b>{page.toUpperCase()}</b></div>
         <div className="top-actions">
-          <div className="searchbox"><Search size={16} /><input ref={searchRef} value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar noticias y personajes..." aria-label="Buscar" /><kbd>Ctrl K</kbd></div>
           <button className="icon-btn notification" onClick={() => setToast('Estás al día. No hay notificaciones nuevas.')} aria-label="Notificaciones"><Bell size={18} /><i /></button>
           <div className="top-avatar">V</div>
         </div>
       </header>
       <div className="content">
         {page === 'Home' && <HomePage go={go} saved={saved} toggleSave={toggleSave} />}
-        {page === 'News' && <NewsPage items={filteredNews} saved={saved} toggleSave={toggleSave} initialOpen={route.id} />}
+        {page === 'News' && <NewsPage items={news} saved={saved} toggleSave={toggleSave} initialOpen={route.id} />}
         {page === 'Rankings' && <RankingsPage items={results} vote={voteRank} total={totalVotes} mine={mine} isShared={isShared} syncError={syncError} />}
         {page === 'Mini Stories' && <StoriesPage story={story} setStory={setStory} episode={episode} setEpisode={setEpisode} />}
         {page === 'Characters' && <CharactersPage items={filteredChars} filter={filter} setFilter={setFilter} saved={saved} toggleSave={toggleSave} />}
+        {page === 'Vehicles' && <CatalogPage title="Vehículos" eyebrow="GARAGE DE LEONIDA" intro="Modelos nombrados por Rockstar y tipos de transporte visibles en material oficial. Los modelos sin confirmar están marcados." items={vehicles} icon="vehicle" />}
+        {page === 'Places' && <CatalogPage title="Localidades" eyebrow="MAPA DE LEONIDA" intro="Regiones oficiales y barrios reconocibles en el material publicado por Rockstar." items={locations} icon="place" />}
         {page === 'Community' && <CommunityPage counts={counts} mine={mine} castPoll={castPoll} isShared={isShared} />}
       </div>
       <footer><span>© 2026 VICE CITY CENTRAL</span><span>HECHO POR FANS, PARA FANS <i>✦</i></span><span>NOT AFFILIATED WITH ROCKSTAR GAMES</span></footer>
@@ -199,20 +191,19 @@ function StoriesPage({ story, setStory, episode, setEpisode }) {
     const s = stories.find(x => x.id === story); const ep = s.episodes[episode]
     return <>
       <button className="back-link" onClick={() => setStory(null)}><ArrowLeft size={16} /> VOLVER A MINI STORIES</button>
-      <div className="story-reader"><div className="eyebrow">VICE CITY ORIGINALS · {s.genre.toUpperCase()}</div><h2>{s.title}</h2>
+      <div className="story-reader"><div className="eyebrow">FICCIÓN ORIGINAL · {s.genre.toUpperCase()}</div><h2>{s.title}</h2>
         <div className="episode-nav">{s.episodes.map((e, i) => <button className={i === episode ? 'current' : ''} onClick={() => setEpisode(i)} key={e.title}>EP. {String(i + 1).padStart(2, '0')}</button>)}</div>
         <div className="reader-paper"><div className="reader-kicker">CAPÍTULO {String(episode + 1).padStart(2, '0')}</div><h3>{ep.title}</h3>{ep.body.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}<div className="reader-end">— FIN DEL EPISODIO —</div></div>
         <div className="reader-controls"><button className="btn-ghost" disabled={episode === 0} onClick={() => setEpisode(x => x - 1)}><ArrowLeft size={16} /> Anterior</button><span>{episode + 1} / {s.episodes.length}</span><button className="btn-primary" disabled={episode === s.episodes.length - 1} onClick={() => setEpisode(x => x + 1)}>Siguiente <ArrowRight size={16} /></button></div>
       </div></>
   }
   return <>
-    <SectionTitle eyebrow="VICE CITY ORIGINALS" title="Mini Stories" sub="Ficción original creada para la comunidad. Nuevos episodios próximamente." />
+    <SectionTitle eyebrow="FICCIÓN ORIGINAL" title="Mini Stories" sub="Relatos independientes, sin relación con personajes, lugares ni trama de GTA VI." />
     <div className="story-grid">{stories.map((s, i) => <article className="story-card" key={s.id}>
-      <div className={`story-cover cover-${i}`} style={{ backgroundImage: `linear-gradient(90deg, rgba(8, 10, 18, .82), rgba(8, 10, 18, .18)), url("${s.image}")` }}><span>VICE CITY CENTRAL</span><b>{s.title}</b><small>{s.genre.toUpperCase()} · {s.episodes.length} CAPÍTULOS</small></div>
-      <div className="story-card-body"><h3>{s.title}</h3><p>{s.excerpt}</p><button className="btn-primary" onClick={() => { setStory(s.id); setEpisode(0) }}>Abrir historia <BookOpen size={15} /></button><a className="text-link" href={s.sourceUrl} target="_blank" rel="noreferrer">Fuente: {s.source}</a></div>
+      <div className={`story-cover cover-${i}`} style={{ backgroundImage: `linear-gradient(90deg, rgba(8, 10, 18, .82), rgba(8, 10, 18, .18)), url("${s.image}")` }}><span>RELATO ORIGINAL</span><b>{s.title}</b><small>{s.genre.toUpperCase()} · {s.episodes.length} CAPÍTULOS</small></div>
+      <div className="story-card-body"><h3>{s.title}</h3><p>{s.excerpt}</p><button className="btn-primary" onClick={() => { setStory(s.id); setEpisode(0) }}>Abrir historia <BookOpen size={15} /></button></div>
     </article>)}</div></>
 }
-
 function CharacterPhoto({ c, saved, toggleSave }) {
   const [broken, setBroken] = useState(false)
   const initials = c.name.split(' ').map(w => w[0]).join('')
@@ -233,11 +224,23 @@ function CharactersPage({ items, filter, setFilter, saved, toggleSave }) {
       <CharacterPhoto c={c} saved={saved} toggleSave={toggleSave} />
       <div className="character-bio"><p>{c.bio}</p><blockquote>“{c.quote}”</blockquote></div>
     </article>)}</div>
-    {!items.length && <Empty text="No hay personajes que coincidan con tu búsqueda." />}
+    {!items.length && <Empty text="No hay fichas en esta categoría." />}
     <p className="footnote">Fichas escritas por fans. Las frases son ficticias, no citas oficiales. Consulta fuentes oficiales para información confirmada.</p>
   </>
 }
 
+function CatalogPage({ title, eyebrow, intro, items, icon }) {
+  const Icon = icon === 'vehicle' ? CarFront : MapPin
+  return <>
+    <SectionTitle eyebrow={eyebrow} title={title} sub={intro} />
+    <div className="catalog-grid">{items.map(item => <article className="catalog-card" key={item.id}>
+      <div className="catalog-icon"><Icon size={22} /></div>
+      <div className="catalog-copy"><span className="catalog-kind">{item.kind}</span><h3>{item.name}</h3><p>{item.detail}</p></div>
+      <span className={`catalog-status ${item.official ? 'confirmed' : ''}`}>{item.official ? 'ROCKSTAR' : 'VISTO · NOMBRE SIN CONFIRMAR'}</span>
+    </article>)}</div>
+    <p className="footnote">Los elementos marcados Rockstar tienen nombre en material oficial. Los demás son tipos o zonas reconocibles en imágenes oficiales; no son nombres confirmados por Rockstar. <a href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer">Web oficial de GTA VI</a>.</p>
+  </>
+}
 function CommunityPage({ counts, mine, castPoll, isShared }) {
   return <>
     <SectionTitle eyebrow="YOUR CITY, YOUR VOICE" title="Community Hub" sub="La conversación no termina cuando se apaga la consola." />
@@ -263,5 +266,5 @@ function CommunityPage({ counts, mine, castPoll, isShared }) {
   </>
 }
 
-function Empty({ text }) { return <div className="empty"><Search size={25} /><p>{text}</p></div> }
+function Empty({ text }) { return <div className="empty"><Newspaper size={25} /><p>{text}</p></div> }
 export default App
