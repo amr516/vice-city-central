@@ -1,56 +1,54 @@
 # Vice City Central
 
-Web de fans hecha con React y Vite. Reúne noticias con enlaces a Rockstar, fichas de personajes, vehículos y lugares, rankings comunitarios y relatos originales.
+Web fan de GTA VI hecha con React 18 y Vite. Reúne noticias con fuentes, fichas, rankings, encuestas, localidades y relatos originales.
 
-## Iniciar
+## Instalar y ejecutar
+
+Necesitas Node.js 20 o posterior.
 
 ```bash
 npm install
 npm run dev
+npm test
+npm run build
 ```
 
-Para generar el sitio estático: `npm run build`. Vite deja la salida en `dist/`.
+## Cómo se organiza
 
-## Fotos de personajes
+- `src/App.jsx`: navegación y páginas principales con rutas hash.
+- `src/ExtraPages.jsx`: buscador, fichas, cronología, diagrama de Leonida, comparador, quiz y colección personal.
+- `src/data.js`: noticias, personajes, vehículos, localidades, relatos y encuestas.
+- `src/db/db.js`: apertura y versión del esquema IndexedDB.
+- `src/db/repository.js`: lectura y escritura asíncrona, migración, exportación e importación.
+- `src/db/hooks.js`: hooks para consultar las colecciones y las visitas.
+- `src/styles.css`: tema oscuro, detalles neón y adaptación responsive.
 
-Guarda imágenes JPG o WEBP en `public/characters/` con estos nombres exactos:
+## Backend local del navegador
 
-- `lucia.jpg`
-- `jason.jpg`
-- `cal.jpg`
-- `brian.jpg`
-- `boobie.jpg`
-- `drequan.jpg`
-- `real-dimez.jpg`
-- `raul.jpg`
-- `dwnply.jpg`
-- `lori.jpg`
+IndexedDB es el backend principal. Cada navegador conserva su propia base `vice-city-central`; los datos no se comparten entre personas. La base está detrás de un repositorio para que los componentes React no llamen a IndexedDB directamente. Si IndexedDB no está disponible, los datos se mantienen en memoria durante esa sesión y aparece un aviso discreto.
 
-Las cuatro primeras ya tienen archivos en el proyecto. Añade las demás en esa misma carpeta. Si una foto falta o el nombre no coincide, se muestran las iniciales. Para cambiar el nombre o extensión, edita la ficha correspondiente en `src/data.js`.
+| Store | Clave | Qué guarda |
+|---|---|---|
+| `votes` | `kind:scope` | Voto, opción y fecha; un voto local por categoría |
+| `counts` | clave de ranking/encuesta | Contadores locales |
+| `favorites` | `id` | Favoritos, tipo y fecha |
+| `notes` | `id` | Notas personales por ficha |
+| `quizResults` | autoincremental | Puntuaciones y fechas |
+| `settings` | `key` | Preferencias |
+| `meta` | `key` | Identificador anónimo, primera visita y visitas |
 
-Usa imágenes propias o que tengas permiso para publicar. La galería oficial de Rockstar está en https://www.rockstargames.com/VI/media/screenshots.
+En la primera carga se migran las claves anteriores `vcc-voter-id`, `vcc-my-votes`, `vcc-local-counts` y `vcc-saved`. Se eliminan del almacenamiento antiguo solo después de confirmar la copia en IndexedDB.
 
-## Contenido
+En **Mi colección**, exporta los datos a un JSON, importa un archivo con versión y registros validados, o borra la base local tras confirmar. Haz una exportación antes de limpiar los datos del navegador.
 
-- `src/data.js`: noticias, fuentes, personajes, vehículos, localidades, rankings, encuestas e historias.
-- `src/App.jsx`: páginas y navegación.
-- `src/styles.css`: estilos y diseño adaptable.
-- `public/characters/`: imágenes de personajes.
+## Supabase opcional
 
-Los nombres de personajes, regiones y vehículos se enlazan a fuentes oficiales cuando Rockstar los ha publicado. Algunos vehículos y barrios están descritos como elementos vistos, con el nombre no confirmado. Las Mini Stories son relatos inventados e independientes: no usan personajes, trama ni lugares de GTA VI.
+Sin `VITE_SUPABASE_URL` ni `VITE_SUPABASE_ANON_KEY`, los votos y el contador de visitas son locales. Si se configuran ambas variables y se prepara `supabase/schema.sql`, Supabase puede compartir votos y mostrar la presencia en tiempo real.
 
-## Votos y contador de visitantes
+## Editar el contenido
 
-Sin configurar Supabase, los votos y el contador funcionan de forma local en el navegador. Para compartirlos entre visitantes:
+Añade contenido en `src/data.js` con identificadores estables y conserva las fuentes enlazadas. No completes datos del juego por deducción incierta; usa «Por confirmar» en elementos no confirmados. Las Mini Stories son ficción original independiente de GTA VI. Usa imágenes publicables con permiso; las fichas mantienen un fallback de iniciales si una foto no carga.
 
-1. Crea un proyecto en https://supabase.com y ejecuta `supabase/schema.sql` en SQL Editor.
-2. Configura `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` como variables del entorno en tu alojamiento.
-3. Activa Realtime en Supabase para el contador de visitantes.
+## GitHub Pages
 
-## Publicar en GitHub Pages
-
-1. Sube el proyecto a un repositorio de GitHub.
-2. En **Settings > Pages**, selecciona **GitHub Actions** como origen.
-3. Haz push a `main`; `.github/workflows/deploy.yml` compila y publica la web.
-
-También puedes publicar `dist/` en Vercel o Netlify.
+En **Settings > Pages**, selecciona GitHub Actions. El workflow instala dependencias, compila y publica `dist/`. Vite respeta `BASE_PATH` y la navegación usa hashes para que los enlaces profundos funcionen en GitHub Pages. No se debe subir `dist/` como fuente.
