@@ -104,7 +104,7 @@ function App() {
           {page === 'Map' && <MapPage go={go} />}
           {page === 'Compare' && <ComparePage />}
           {page === 'Quiz' && <QuizPage />}
-          {page === 'Profile' && <ProfilePage saved={saved} mine={mine} />}
+          {page === 'Profile' && <ProfilePage saved={saved} mine={mine} visits={visits} go={go} />}
           {page === 'Top voted' && <TopVotedPage items={results} />}
           {['Characters','Vehicles','Places'].includes(page) && route.id && <DetailPage page={page} id={route.id} saved={saved} toggleSave={toggleSave} go={go} vote={voteRank} />}
         </Suspense>
