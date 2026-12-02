@@ -26,7 +26,12 @@ async function operation(store, action, value) {
     const map = memory[store]
     if (action === 'getAll') return [...map.values()]
     if (action === 'get') return map.get(value)
-    if (action === 'put') { const key = value.key ?? value.id; map.set(key, value); return key }
+    if (action === 'put') {
+      const key = value.key ?? value.id ?? (store === 'quizResults' ? map.size + 1 : undefined)
+      const row = store === 'quizResults' && value.id == null ? { ...value, id: key } : value
+      map.set(key, row)
+      return key
+    }
     if (action === 'delete') return map.delete(value)
     if (action === 'clear') return map.clear()
     if (action === 'count') return map.size
