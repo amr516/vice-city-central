@@ -3,6 +3,11 @@ import { DB_NAME, STORES, openDB } from './db'
 const memory = Object.fromEntries(STORES.map(name => [name, new Map()]))
 let memoryMode = false
 export const isMemoryMode = () => memoryMode
+function enableMemoryMode() {
+  if (memoryMode) return
+  memoryMode = true
+  globalThis.window?.dispatchEvent(new Event('vcc:storage-fallback'))
+}
 
 function requestResult(request) {
   return new Promise((resolve, reject) => {
@@ -32,7 +37,7 @@ async function run(store, mode, action, value) {
       tx.onabort = () => reject(tx.error || new Error('Operación local cancelada'))
     })
   } catch (error) {
-    memoryMode = true
+    enableMemoryMode()
     const records = memory[store]
     if (action === 'getAll') return [...records.values()]
     if (action === 'get') return records.get(value)
@@ -77,7 +82,7 @@ export async function registerVote(kind, scope, option) {
       tx.onabort = () => reject(tx.error)
     })
   } catch {
-    memoryMode = true
+    enableMemoryMode()
     if (memory.votes.has(key)) return 'already'
     memory.votes.set(key, { key, kind, scope, option, date: new Date().toISOString() })
     const countKey = kind === 'ranking' ? `${kind}:${scope}` : `${kind}:${scope}:${option}`
@@ -103,7 +108,7 @@ export async function undoVote(kind, scope, option) {
       tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error)
     })
   } catch {
-    memoryMode = true
+    enableMemoryMode()
     memory.votes.delete(key)
     const row = memory.counts.get(countKey)
     if ((row?.total || 0) <= 1) memory.counts.delete(countKey)

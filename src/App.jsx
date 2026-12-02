@@ -35,6 +35,7 @@ function App() {
   const [toast, setToast] = useState('')
   const [saved, setSaved] = useState([])
   const [dataReady, setDataReady] = useState(false)
+  const [storageWarning, setStorageWarning] = useState(false)
   const { counts, mine, cast, syncError, isShared } = useVotes()
   const online = useOnlineFans()
   const visits = useVisits()
@@ -43,7 +44,8 @@ function App() {
   useEffect(() => { const on = () => setRoute(parseHash()); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on) }, [])
   useEffect(() => { if (route.page === 'Mini Stories' && route.id && stories.some(s => s.id === route.id)) { setStory(route.id); setEpisode(0) } }, [route.page, route.id])
   useEffect(() => { document.title = `${route.id ? 'Ficha' : page} · Vice City Central`; const meta = document.querySelector('meta[name="description"]'); if (meta) meta.content = `Vice City Central: ${route.id ? 'ficha de contenido' : page.toLowerCase()} de la comunidad fan de GTA VI.` }, [page, route.id])
-  useEffect(() => { (async () => { try { await migrateLegacy(); setSaved((await getAll('favorites')).map(x => x.id)); window.dispatchEvent(new Event('vcc:db-ready')) } catch { setSaved([]) } finally { setDataReady(true) } })() }, [])
+  useEffect(() => { const onFallback = () => setStorageWarning(true); window.addEventListener('vcc:storage-fallback', onFallback); return () => window.removeEventListener('vcc:storage-fallback', onFallback) }, [])
+  useEffect(() => { (async () => { try { await migrateLegacy(); setSaved((await getAll('favorites')).map(x => x.id)); window.dispatchEvent(new Event('vcc:db-ready')) } catch { setSaved([]) } finally { setDataReady(true); setStorageWarning(isMemoryMode()) } })() }, [])
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t) }, [toast])
   const go = (p, id) => {
     window.location.hash = `/${SLUGS[p]}${id ? `/${id}` : ''}`
@@ -107,7 +109,7 @@ function App() {
           {['Characters','Vehicles','Places'].includes(page) && route.id && <DetailPage page={page} id={route.id} saved={saved} toggleSave={toggleSave} go={go} vote={voteRank} />}
         </Suspense>
         {!dataReady && <div className="storage-notice" role="status">Preparando almacenamiento local…</div>}
-        {dataReady && isMemoryMode() && <div className="storage-notice" role="status">Almacenamiento temporal en memoria: IndexedDB no está disponible.</div>}
+        {dataReady && (storageWarning || isMemoryMode()) && <div className="storage-notice" role="status">Almacenamiento temporal en memoria: IndexedDB no está disponible.</div>}
       </div>
       <footer><span>© 2026 VICE CITY CENTRAL</span><span>HECHO POR FANS, PARA FANS <i>✦</i></span><span>PROYECTO NO AFILIADO A ROCKSTAR GAMES</span></footer>
     </main>
