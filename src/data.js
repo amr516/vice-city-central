@@ -151,3 +151,8 @@ export const polls = [
   { id: 'setting', question: '¿Qué zona explorarías primero?', options: ['Vice City', 'Leonida Keys', 'Mount Kalaga'] },
   { id: 'feature', question: '¿Qué ficha quieres que ampliemos?', options: ['Personajes', 'Vehículos', 'Localidades'] }
 ]
+
+// Metadatos opcionales de fichas, derivados de estas mismas descripciones.
+for (const c of characters) Object.assign(c, { longDescription: c.bio, sourceUrl: c.source || official, confirmed: true, relatedCharacters: [], relatedVehicles: [], relatedPlaces: ['jason','brian','lori'].includes(c.id) ? ['keys'] : [], tags: [c.type, c.role] })
+for (const v of vehicles) Object.assign(v, { longDescription: v.detail, sourceUrl: 'https://www.rockstargames.com/VI', confirmed: !!v.official, relatedCharacters: [], relatedVehicles: [], relatedPlaces: [], tags: [v.kind] })
+for (const l of locations) Object.assign(l, { longDescription: l.detail, sourceUrl: 'https://www.rockstargames.com/VI', confirmed: !!l.official, relatedCharacters: l.id === 'keys' ? ['jason','brian','lori'] : [], relatedVehicles: [], relatedPlaces: [], tags: [l.kind] })
