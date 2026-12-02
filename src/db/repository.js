@@ -77,6 +77,26 @@ export async function registerVote(kind, scope, option) {
   }
 }
 
+export async function undoVote(kind, scope, option) {
+  const key = `${kind}:${scope}`, countKey = kind === 'ranking' ? `${kind}:${scope}` : `${kind}:${scope}:${option}`
+  try {
+    const db = await (await import('./db')).openDB()
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(['votes','counts'], 'readwrite'), vs = tx.objectStore('votes'), cs = tx.objectStore('counts')
+      vs.delete(key)
+      const req = cs.get(countKey)
+      req.onsuccess = () => { const total = req.result?.total || 0; if (total <= 1) cs.delete(countKey); else cs.put({ ...req.result, total: total - 1 }) }
+      tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error)
+    })
+  } catch {
+    degraded = true
+    memory.votes.delete(key)
+    const row = memory.counts.get(countKey)
+    if ((row?.total || 0) <= 1) memory.counts.delete(countKey)
+    else memory.counts.set(countKey, { ...row, total: row.total - 1 })
+  }
+}
+
 export async function exportData() {
   const data = {}
   for (const name of storeNames) data[name] = await getAll(name)
