@@ -63,3 +63,4 @@ kbd{font-family:ui-monospace,monospace;font-size:1em}
 .news-sources{max-width:680px;font-size:12px;color:#9da1b3;line-height:1.7;margin:2px 0 8px}
 .news-sources a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
 .news-body .news-note{font-size:11px;color:#74798d;margin-bottom:12px}
+.detail-fallback{height:250px;display:grid;place-items:center;border-radius:8px;background:radial-gradient(circle at 50% 35%,#d7469c,#10121e 75%);font:700 56px 'Space Grotesk';color:white}.leonida-map g{cursor:pointer}

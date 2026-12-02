@@ -1,3 +1,7 @@
+﻿:root{--surface-soft:#171b2a}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.clickable-card{cursor:pointer}.detail-page{max-width:920px;margin:0 auto}.detail-head{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:26px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.detail-head img{width:100%;max-height:360px;object-fit:cover;border-radius:8px}.detail-head h1{font:600 36px 'Space Grotesk';margin:7px 0}.detail-head p{line-height:1.7;color:#b8bdcb}.detail-head a{color:var(--cyan)}.detail-actions{display:flex;align-items:center;gap:12px;margin-top:16px}.detail-page textarea{display:block;width:100%;min-height:120px;padding:12px;background:#111421;border:1px solid var(--line);border-radius:6px;color:#eee;margin:10px 0}.storage-notice{margin:12px 0;padding:9px 12px;border:1px solid #f7bd6350;background:#f7bd630c;border-radius:6px;color:#e5c27d;font-size:12px}.profile-stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.profile-stats span,.compare-options label{padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.profile-actions,.compare-options{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.import-label{position:relative;cursor:pointer}.import-label input{position:absolute;width:1px;height:1px;opacity:0}.leonida-map{width:100%;max-height:520px;background:#101522;border-radius:10px}.leonida-map g:focus circle{stroke:white;stroke-width:3}.compare-table{width:100%;border-collapse:collapse;margin:22px 0}.compare-table td,.compare-table th{padding:12px;border:1px solid var(--line);text-align:left;vertical-align:top}.compare-table th{color:var(--cyan)}.search-group{margin:22px 0}.search-group>button{display:block;width:100%;text-align:left;padding:12px;background:var(--panel);border-bottom:1px solid var(--line)}.search-group small{display:block;color:#a0a4b5;margin-top:5px}.timeline-entry{border-left:2px solid var(--pink);padding:12px 18px;margin:18px 0;background:var(--panel)}.timeline-entry time{color:var(--cyan)}.quiz-option{display:block;width:100%;margin:8px 0;padding:12px;text-align:left;background:#181d2c;border:1px solid var(--line);border-radius:5px;color:#eee}.character-photo[role=link]:focus-visible{outline:2px solid var(--cyan)}
++@media(max-width:600px){.detail-head{grid-template-columns:1fr;padding:14px}.detail-head img{max-height:330px}.detail-head h1{font-size:28px}.compare-table{font-size:11px}.compare-table td,.compare-table th{padding:7px}.leonida-map text{font-size:10px}.detail-page .reader-controls{gap:8px;flex-wrap:wrap}}
++'@ | Add-Content -Encoding utf8 src/styles.css
+@'
 Fotos de personajes
 
 Carpeta: public/characters/
@@ -12,7 +16,7 @@ drequan.jpg
 real-dimez.jpg
 raul.jpg
 dwnply.jpg
-    lori.jpg
+lori.jpg
 
 Recomendado: formato vertical, 800 × 1000 px. La web muestra iniciales cuando falta la foto.
 Usa imágenes propias o que tengas permiso para publicar.
